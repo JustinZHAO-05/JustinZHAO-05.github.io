@@ -96,13 +96,15 @@ def render_cv(p, experience, projects, courses, pubs, studies, reading, full):
                 venue = tex(pub["preprint_server"] + " preprint")
                 version = tex(pub["version"]) if pub.get("version") else ""
                 code = link(pub["codeurl"], "GitHub") if pub["preprint_server"] == "arXiv" and pub.get("codeurl") else ""
+                doi_pending = pub.get("doi_pending")
                 if full:
-                    out += venue + (" (" + version + ")" if version else "") + ". DOI: " + link(pub["doiurl"], pub["doi"])
+                    doi = tex(pub["doi"]) if doi_pending else link(pub["doiurl"], pub["doi"])
+                    out += venue + (" (" + version + ")" if version else "") + ". DOI: " + doi
                     if code:
                         out += " / " + code
                 else:
-                    identifiers = [version, link(pub["doiurl"], "DOI"), code]
-                    out += venue + " (" + "; ".join(x for x in identifiers if x) + ")."
+                    identifiers = "; ".join(x for x in (version, "" if doi_pending else link(pub["doiurl"], "DOI"), code) if x)
+                    out += venue + (" (" + identifiers + ")" if identifiers else "") + "."
             else:
                 out += "CSAI 2025, ACM, pp. 126-131. " + link(pub["doiurl"], "DOI")
             if pub.get("contribution"):

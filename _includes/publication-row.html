@@ -4,7 +4,7 @@
     <p class="publication-citation">{{ pub.authors_short | default: pub.authors | replace: 'Zhao, Y.', '<strong>Zhao, Y.</strong>' }} ({{ pub.year }}). <a href="{{ pub.url | relative_url }}">{{ pub.title }}</a>.</p>
     {% if pub.kind == 'preprint' %}
       {% if pub.status %}<p class="publication-status">{{ pub.status }}</p>{% endif %}
-      <p class="publication-identifier">{{ pub.preprint_server }} preprint{% if pub.version %} ({{ pub.version }}){% endif %} &middot; DOI: <a href="{{ pub.doiurl }}">{{ pub.doi }}</a></p>
+      {% include preprint-identifier.html pub=pub %}
     {% else %}<p class="publication-status">CSAI 2025 &middot; ACM &middot; pp. {{ pub.pages }}</p>{% endif %}
     {% unless include.compact %}<details class="publication-details"><summary>{% if pub.contribution %}Summary and contribution{% else %}Summary{% endif %}</summary><p>{{ pub.excerpt }}</p>{% if pub.contribution %}<p><strong>Contribution:</strong> {{ pub.contribution }}</p>{% endif %}</details>{% endunless %}
   </div>

@@ -124,10 +124,10 @@
     },
     {
       "name": "From Novel Combinations to Informative Absence: Structural permission, communicative opportunity, and form choice in language learning",
-      "publisher": "Submitted to Cognitive Science",
+      "publisher": "Submitted to Computational Brain & Behavior",
       "releaseDate": "2026-11-20",
-      "url": "https://zenodo.org/records/24400851",
-      "doi": "10.5281/zenodo.24400851",
+      "url": "https://arxiv.org/abs/2611.27762",
+      "doi": "10.48550/arXiv.2611.27762",
       "codeUrl": null,
       "summary": "A generative account of how language learners infer which new combinations are possible and when repeated absences become informative."
     },
@@ -144,7 +144,7 @@
       "name": "HP-GSBS: Accelerating greedy state boundary search with reusable interval statistics",
       "publisher": "Under review at Neuroinformatics",
       "releaseDate": "2026-10-23",
-      "url": "https://arxiv.org/abs/2610.25898",
+      "url": "https://arxiv.org/abs/2610.25898v3",
       "doi": "10.48550/arXiv.2610.25898",
       "codeUrl": "https://github.com/JustinZHAO-05/HP-GSBS",
       "summary": "Reusable interval statistics and CPU/GPU implementations for efficient neural-state segmentation, evaluated with synthetic signals, EEG, and naturalistic fMRI."

@@ -82,7 +82,9 @@ class AcademicContentTests(unittest.TestCase):
         self.assertIn("From robots to minds: read my intellectual journey.", first)
         for pub in ACADEMIC.publication_records():
             self.assertIn(ACADEMIC.tex(pub["title"]), first)
-            self.assertIn(ACADEMIC.link(pub["doiurl"], "DOI"), first)
+            self.assertIn(ACADEMIC.link(pub["paperurl"], pub["title"]), first)
+            if not pub.get("doi_pending"):
+                self.assertIn(ACADEMIC.link(pub["doiurl"], "DOI"), first)
             self.assertNotIn("}{" + pub["doi"] + "}", first)
         self.assertTrue(second.lstrip().startswith(r"\section{Selected Research and Projects}"))
         self.assertIn("Temporal Persistence of Perceptual Inference", second)
@@ -91,9 +93,8 @@ class AcademicContentTests(unittest.TestCase):
 
     def test_zenodo_preprints_keep_dois_and_submission_status(self):
         pubs = {p["doi"]: p for p in ACADEMIC.publication_records()}
-        self.assertEqual(list(pubs)[:2], ["10.5281/zenodo.24418936", "10.5281/zenodo.24400851"])
+        self.assertEqual(list(pubs)[:2], ["10.5281/zenodo.24418936", "10.48550/arXiv.2611.27762"])
         records = (
-            ("24400851", ["Yanzhe Zhao"], "Submitted to Cognitive Science"),
             ("24418936", ["Yanzhe Zhao", "Yongzhang Ji"], "Submitted to eNeuro"),
             ("24400331", ["Yanzhe Zhao"], "Submitted to Physical Review E"),
         )
@@ -108,12 +109,37 @@ class AcademicContentTests(unittest.TestCase):
             self.assertIn(ACADEMIC.link(pub["doiurl"], doi), self.cv(full=True))
             for full in (False, True):
                 self.assertIn(r"\textit{" + status + "}", self.cv(full))
-        self.assertEqual(pubs["10.5281/zenodo.24400851"]["version"], "v3")
         self.assertEqual(pubs["10.5281/zenodo.24418936"]["version"], "v2")
         observation = pubs["10.5281/zenodo.24400331"]
         self.assertEqual(observation["version"], "1.2")
         project = next(p for p in self.projects if p.get("detail") == observation["researchurl"])
         self.assertEqual(project["links"]["paper"], observation["doiurl"])
+
+    def test_arxiv_preprints_use_readable_links_and_current_versions(self):
+        pubs = {p["doi"]: p for p in ACADEMIC.publication_records()}
+        language = pubs["10.48550/arXiv.2611.27762"]
+        hp_gsbs = pubs["10.48550/arXiv.2610.25898"]
+        self.assertEqual(language["status"], "Submitted to Computational Brain & Behavior")
+        self.assertTrue(language["doi_pending"])
+        self.assertEqual(hp_gsbs["status"], "Under review at Neuroinformatics")
+        project = next(p for p in self.projects if p.get("detail") == hp_gsbs["researchurl"])
+        self.assertEqual(project["links"]["paper"], hp_gsbs["paperurl"])
+        for pub, paperurl, version in (
+            (language, "https://arxiv.org/abs/2611.27762", "v1"),
+            (hp_gsbs, "https://arxiv.org/abs/2610.25898v3", "v3"),
+        ):
+            self.assertEqual(pub["preprint_server"], "arXiv")
+            self.assertEqual(pub["version"], version)
+            self.assertEqual(pub["paperurl"], paperurl)
+            bib = (ROOT / pub["bibtexurl"].lstrip("/")).read_text(encoding="utf-8")
+            self.assertIn(pub["doi"], bib)
+            self.assertIn("url={" + paperurl + "}", bib)
+            for full in (False, True):
+                cv = self.cv(full)
+                self.assertIn(ACADEMIC.link(paperurl, pub["title"]), cv)
+                self.assertIn(r"\textit{" + ACADEMIC.tex(pub["status"]) + "}", cv)
+                self.assertNotIn(language["doiurl"], cv)
+        self.assertIn(". DOI: " + language["doi"], self.cv(full=True))
 
     def test_contribution_statements_only_for_coauthored_papers(self):
         pubs = ACADEMIC.publication_records()

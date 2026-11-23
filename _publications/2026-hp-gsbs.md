@@ -6,6 +6,7 @@ date: 2026-10-23
 year: 2026
 kind: preprint
 preprint_server: arXiv
+version: v3
 authors: "Yanzhe Zhao and Yongzhang Ji"
 author_names: [Yanzhe Zhao, Yongzhang Ji]
 authors_short: "Zhao, Y., and Ji, Y."
@@ -13,7 +14,7 @@ status: Under review at Neuroinformatics
 venue: arXiv:2610.25898
 doi: 10.48550/arXiv.2610.25898
 doiurl: https://doi.org/10.48550/arXiv.2610.25898
-paperurl: https://arxiv.org/abs/2610.25898
+paperurl: https://arxiv.org/abs/2610.25898v3
 codeurl: https://github.com/JustinZHAO-05/HP-GSBS
 bibtexurl: /files/bib/hp_gsbs_2026.bib
 researchurl: /research/hp-gsbs/

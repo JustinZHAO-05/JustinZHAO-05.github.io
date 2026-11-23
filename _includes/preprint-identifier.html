@@ -1,0 +1,1 @@
+<p class="publication-identifier">{{ include.pub.preprint_server }} preprint{% if include.pub.version %} ({{ include.pub.version }}){% endif %} &middot; DOI: {% if include.pub.doi_pending %}{{ include.pub.doi }}{% else %}<a href="{{ include.pub.doiurl }}">{{ include.pub.doi }}</a>{% endif %}</p>

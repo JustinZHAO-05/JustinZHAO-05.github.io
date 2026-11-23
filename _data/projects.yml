@@ -18,7 +18,7 @@
   results: "Controlled same-input benchmarks in the paper report 154-1,730-fold median speedups. All 168 tested optimized executions reproduce complete reference boundary histories and selected state counts. EEG and naturalistic fMRI analyses extend evaluation to neural recordings."
   links:
     github: https://github.com/JustinZHAO-05/HP-GSBS
-    paper: https://arxiv.org/abs/2610.25898
+    paper: https://arxiv.org/abs/2610.25898v3
   highlights:
     - "Mathematical reformulation of repeated computation into reusable statistics."
     - "Reference-output validation and controlled performance measurements."
