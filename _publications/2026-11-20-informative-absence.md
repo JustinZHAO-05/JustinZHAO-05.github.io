@@ -7,7 +7,6 @@ year: 2026
 kind: preprint
 status: "Submitted to Computational Brain & Behavior"
 preprint_server: arXiv
-version: v1
 authors: Yanzhe Zhao
 author_names: [Yanzhe Zhao]
 authors_short: "Zhao, Y."

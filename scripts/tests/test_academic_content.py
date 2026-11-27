@@ -91,46 +91,39 @@ class AcademicContentTests(unittest.TestCase):
         self.assertIn(ACADEMIC.link(self.profile["website"] + "research/temporal-persistence/", "Project"), second)
         self.assertIn(ACADEMIC.link("https://youtu.be/NiODNrcgzmI", "Presentation"), second)
 
-    def test_zenodo_preprints_keep_dois_and_submission_status(self):
-        pubs = {p["doi"]: p for p in ACADEMIC.publication_records()}
-        self.assertEqual(list(pubs)[:2], ["10.5281/zenodo.24418936", "10.48550/arXiv.2611.27762"])
-        records = (
-            ("24418936", "https://zenodo.org/records/24418936", ["Yanzhe Zhao", "Yongzhang Ji"], "Under review at eNeuro"),
-            ("24306356", "https://doi.org/10.5281/zenodo.24306356", ["Yanzhe Zhao"], "With referees at Physical Review E"),
-        )
-        for record, paperurl, authors, status in records:
-            doi = f"10.5281/zenodo.{record}"
-            pub = pubs[doi]
-            self.assertEqual(pub["kind"], "preprint")
-            self.assertEqual(pub["author_names"], authors)
-            self.assertEqual(pub["paperurl"], paperurl)
-            self.assertEqual(pub["status"], status)
-            self.assertIn(doi, (ROOT / pub["bibtexurl"].lstrip("/")).read_text(encoding="utf-8"))
-            self.assertIn(ACADEMIC.link(pub["doiurl"], doi), self.cv(full=True))
-            for full in (False, True):
-                self.assertIn(r"\textit{" + status + "}", self.cv(full))
-        self.assertEqual(pubs["10.5281/zenodo.24418936"]["version"], "v2")
-        observation = pubs["10.5281/zenodo.24306356"]
+    def test_observation_uses_zenodo_concept_doi(self):
+        doi = "10.5281/zenodo.24306356"
+        observation = next(p for p in ACADEMIC.publication_records() if p["doi"] == doi)
+        self.assertEqual(observation["kind"], "preprint")
+        self.assertEqual(observation["author_names"], ["Yanzhe Zhao"])
+        self.assertEqual(observation["paperurl"], "https://doi.org/" + doi)
+        self.assertEqual(observation["status"], "With referees at Physical Review E")
         self.assertNotIn("version", observation)
+        self.assertIn(doi, (ROOT / observation["bibtexurl"].lstrip("/")).read_text(encoding="utf-8"))
+        self.assertIn(ACADEMIC.link(observation["doiurl"], doi), self.cv(full=True))
+        for full in (False, True):
+            self.assertIn(r"\textit{With referees at Physical Review E}", self.cv(full))
         project = next(p for p in self.projects if p.get("detail") == observation["researchurl"])
         self.assertEqual(project["links"]["paper"], observation["doiurl"])
         self.assertEqual(project["status"], observation["status"])
 
-    def test_arxiv_preprints_use_readable_links_and_current_versions(self):
+    def test_arxiv_preprints_use_version_independent_links(self):
         pubs = {p["doi"]: p for p in ACADEMIC.publication_records()}
-        language = pubs["10.48550/arXiv.2611.27762"]
+        self.assertEqual(list(pubs)[:2], ["10.48550/arXiv.2611.28799", "10.48550/arXiv.2611.27762"])
         hp_gsbs = pubs["10.48550/arXiv.2610.25898"]
-        self.assertEqual(language["status"], "Submitted to Computational Brain & Behavior")
-        self.assertFalse(language.get("doi_pending"))
-        self.assertEqual(hp_gsbs["status"], "Under review at Neuroinformatics")
         project = next(p for p in self.projects if p.get("detail") == hp_gsbs["researchurl"])
         self.assertEqual(project["links"]["paper"], hp_gsbs["paperurl"])
-        for pub, paperurl, version in (
-            (language, "https://arxiv.org/abs/2611.27762", "v1"),
-            (hp_gsbs, "https://arxiv.org/abs/2610.25898v3", "v3"),
+        for arxiv_id, status in (
+            ("2611.28799", "Under review at eNeuro"),
+            ("2611.27762", "Submitted to Computational Brain & Behavior"),
+            ("2610.25898", "Under review at Neuroinformatics"),
         ):
+            pub = pubs["10.48550/arXiv." + arxiv_id]
+            paperurl = "https://arxiv.org/abs/" + arxiv_id
             self.assertEqual(pub["preprint_server"], "arXiv")
-            self.assertEqual(pub["version"], version)
+            self.assertEqual(pub["status"], status)
+            self.assertNotIn("version", pub)
+            self.assertFalse(pub.get("doi_pending"))
             self.assertEqual(pub["paperurl"], paperurl)
             bib = (ROOT / pub["bibtexurl"].lstrip("/")).read_text(encoding="utf-8")
             self.assertIn(pub["doi"], bib)

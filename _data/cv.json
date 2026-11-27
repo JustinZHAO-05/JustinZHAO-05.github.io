@@ -117,8 +117,8 @@
       "name": "History-bearing thalamocortical signals reconstruct and redirect later decisions in a circuit model",
       "publisher": "Under review at eNeuro",
       "releaseDate": "2026-11-21",
-      "url": "https://zenodo.org/records/24418936",
-      "doi": "10.5281/zenodo.24418936",
+      "url": "https://arxiv.org/abs/2611.28799",
+      "doi": "10.48550/arXiv.2611.28799",
       "codeUrl": null,
       "summary": "A study of how thalamocortical input and recurrent dynamics carry the effects of sensory history across decisions."
     },
@@ -144,7 +144,7 @@
       "name": "HP-GSBS: Accelerating greedy state boundary search with reusable interval statistics",
       "publisher": "Under review at Neuroinformatics",
       "releaseDate": "2026-10-23",
-      "url": "https://arxiv.org/abs/2610.25898v3",
+      "url": "https://arxiv.org/abs/2610.25898",
       "doi": "10.48550/arXiv.2610.25898",
       "codeUrl": "https://github.com/JustinZHAO-05/HP-GSBS",
       "summary": "Reusable interval statistics and CPU/GPU implementations for efficient neural-state segmentation, evaluated with synthetic signals, EEG, and naturalistic fMRI."
