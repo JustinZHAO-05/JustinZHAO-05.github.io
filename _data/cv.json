@@ -115,7 +115,7 @@
   "publications": [
     {
       "name": "History-bearing thalamocortical signals reconstruct and redirect later decisions in a circuit model",
-      "publisher": "Submitted to eNeuro",
+      "publisher": "Under review at eNeuro",
       "releaseDate": "2026-11-21",
       "url": "https://zenodo.org/records/24418936",
       "doi": "10.5281/zenodo.24418936",
@@ -133,10 +133,10 @@
     },
     {
       "name": "Observation architecture and the identifiability of temporal irreversibility",
-      "publisher": "Submitted to Physical Review E",
+      "publisher": "With referees at Physical Review E",
       "releaseDate": "2026-11-17",
-      "url": "https://zenodo.org/records/24400331",
-      "doi": "10.5281/zenodo.24400331",
+      "url": "https://zenodo.org/records/24594518",
+      "doi": "10.5281/zenodo.24594518",
       "codeUrl": "https://github.com/JustinZHAO-05/observation-architecture-temporal-irreversibility",
       "summary": "A theoretical study of how observation architecture shapes the identifiability of temporal irreversibility in multichannel recordings."
     },

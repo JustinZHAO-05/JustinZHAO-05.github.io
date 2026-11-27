@@ -14,7 +14,6 @@ authors_short: "Zhao, Y."
 venue: arXiv:2611.27762
 doi: 10.48550/arXiv.2611.27762
 doiurl: https://doi.org/10.48550/arXiv.2611.27762
-doi_pending: true
 paperurl: https://arxiv.org/abs/2611.27762
 bibtexurl: /files/bib/informative_absence_2026.bib
 excerpt: "A generative account of how language learners infer which new combinations are possible and when repeated absences become informative."

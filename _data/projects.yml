@@ -30,7 +30,7 @@
   featured: true
   category: Theoretical Neuroscience
   category_slug: neuroscience-signals
-  status: Submitted to Physical Review E
+  status: With referees at Physical Review E
   summary: "A theoretical investigation of how measurement structure shapes inference about the arrow of time in multichannel signals."
   role: "Sole-author theoretical research, mathematical analysis, numerical experiments, and EEG validation."
   methods: "Stationary Gaussian processes, spectral matrices, identifiability, spectral-cycle invariants, finite-sample calibration"
@@ -43,7 +43,7 @@
   results: "The study characterizes observational equivalence, identifies structural assumptions that preserve informative invariants, and develops finite-sample lower bounds. EEG coordinate transformations and rereferencing illustrate the importance of the observation basis."
   links:
     github: https://github.com/JustinZHAO-05/observation-architecture-temporal-irreversibility
-    paper: https://doi.org/10.5281/zenodo.24400331
+    paper: https://doi.org/10.5281/zenodo.24594518
   highlights:
     - "Theoretical results linking latent dynamics and measurement structure."
     - "Spectral invariants, resource bounds and finite-record calibration."

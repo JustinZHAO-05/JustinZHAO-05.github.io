@@ -5,7 +5,7 @@ permalink: /publication/history-bearing-thalamocortical-signals/
 date: 2026-11-21
 year: 2026
 kind: preprint
-status: Submitted to eNeuro
+status: Under review at eNeuro
 preprint_server: Zenodo
 version: v2
 authors: "Yanzhe Zhao and Yongzhang Ji"
