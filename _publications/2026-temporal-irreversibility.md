@@ -6,15 +6,14 @@ date: 2026-11-17
 year: 2026
 kind: preprint
 preprint_server: Zenodo
-version: "1.3"
 authors: Yanzhe Zhao
 author_names: [Yanzhe Zhao]
 authors_short: "Zhao, Y."
 status: With referees at Physical Review E
 venue: Zenodo preprint
-doi: 10.5281/zenodo.24594518
-doiurl: https://doi.org/10.5281/zenodo.24594518
-paperurl: https://zenodo.org/records/24594518
+doi: 10.5281/zenodo.24306356
+doiurl: https://doi.org/10.5281/zenodo.24306356
+paperurl: https://doi.org/10.5281/zenodo.24306356
 codeurl: https://github.com/JustinZHAO-05/observation-architecture-temporal-irreversibility
 bibtexurl: /files/bib/temporal_irreversibility_2026.bib
 researchurl: /research/temporal-irreversibility/

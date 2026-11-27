@@ -65,7 +65,7 @@ class AcademicContentTests(unittest.TestCase):
             self.assertIn("NeoScholar Program \u2014 Supervised by Prof. Sen Wang (Imperial College London).", research)
             self.assertNotIn("Research supervised by Prof. Sen Wang;", research)
             self.assertIn("Zenodo preprint", cv)
-            self.assertIn("10.5281/zenodo.24594518", cv)
+            self.assertIn("10.5281/zenodo.24306356", cv)
             self.assertIn("arXiv preprint", cv)
             self.assertIn("10.48550/arXiv.2610.25898", cv)
             self.assertIn(r"\href{https://github.com/JustinZHAO-05/HP-GSBS}{GitHub}", cv)
@@ -95,23 +95,23 @@ class AcademicContentTests(unittest.TestCase):
         pubs = {p["doi"]: p for p in ACADEMIC.publication_records()}
         self.assertEqual(list(pubs)[:2], ["10.5281/zenodo.24418936", "10.48550/arXiv.2611.27762"])
         records = (
-            ("24418936", ["Yanzhe Zhao", "Yongzhang Ji"], "Under review at eNeuro"),
-            ("24594518", ["Yanzhe Zhao"], "With referees at Physical Review E"),
+            ("24418936", "https://zenodo.org/records/24418936", ["Yanzhe Zhao", "Yongzhang Ji"], "Under review at eNeuro"),
+            ("24306356", "https://doi.org/10.5281/zenodo.24306356", ["Yanzhe Zhao"], "With referees at Physical Review E"),
         )
-        for record, authors, status in records:
+        for record, paperurl, authors, status in records:
             doi = f"10.5281/zenodo.{record}"
             pub = pubs[doi]
             self.assertEqual(pub["kind"], "preprint")
             self.assertEqual(pub["author_names"], authors)
-            self.assertEqual(pub["paperurl"], f"https://zenodo.org/records/{record}")
+            self.assertEqual(pub["paperurl"], paperurl)
             self.assertEqual(pub["status"], status)
             self.assertIn(doi, (ROOT / pub["bibtexurl"].lstrip("/")).read_text(encoding="utf-8"))
             self.assertIn(ACADEMIC.link(pub["doiurl"], doi), self.cv(full=True))
             for full in (False, True):
                 self.assertIn(r"\textit{" + status + "}", self.cv(full))
         self.assertEqual(pubs["10.5281/zenodo.24418936"]["version"], "v2")
-        observation = pubs["10.5281/zenodo.24594518"]
-        self.assertEqual(observation["version"], "1.3")
+        observation = pubs["10.5281/zenodo.24306356"]
+        self.assertNotIn("version", observation)
         project = next(p for p in self.projects if p.get("detail") == observation["researchurl"])
         self.assertEqual(project["links"]["paper"], observation["doiurl"])
         self.assertEqual(project["status"], observation["status"])
