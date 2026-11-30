@@ -61,7 +61,15 @@ redirect_from:
   <div class="journey-outro"><p>How everyday observations, language learning, and mathematical questions shaped my research interests.</p><a href="{{ p.journey | relative_url }}">Read my intellectual journey <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
 </div></section>
 <section class="page-band" id="education"><div class="site-wrap section-space">
-  <h2 class="section-title">Education</h2><h3 class="education-institution">{{ p.education.institution }}</h3><p>{{ p.education.degree }} &middot; {{ p.education.school }}<br>{{ p.education.dates }}</p><p class="education-description">{{ p.education.description }}</p>{% include academic-standing.html %}
+  <h2 class="section-title">Education</h2>
+  <div class="education-grid">
+    <div><h3 class="education-institution">{{ p.education.institution }}</h3><p>{{ p.education.degree }} &middot; {{ p.education.school }}<br>{{ p.education.dates }}</p><p class="education-description">{{ p.education.description }}</p>{% include academic-standing.html %}</div>
+    {% assign pathway = '/images/academic-training-pathway.webp' | relative_url %}
+    <figure class="education-pathway">
+      <a href="{{ pathway }}" aria-label="Open full-size academic training pathway figure"><img src="{{ pathway }}" alt="Training from competitive entry into the honors track through Automation and the final undergraduate year, with separate rankings for the honors subgroup and the broader Automation cohort." loading="lazy" width="1440" height="2037"></a>
+      <figcaption>Academic Training Pathway and Ranking Context</figcaption>
+    </figure>
+  </div>
 </div></section>
 <section class="site-wrap section-space" id="coursework">
   <h2 class="section-title">Selected Coursework</h2>{% include course-list.html preview=true %}<p><a href="{{ '/cv/#coursework' | relative_url }}">All coursework <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>

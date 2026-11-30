@@ -87,6 +87,10 @@
 .publication-details p { margin-top: 12px; }
 .education-institution { font-size: 27px !important; }
 .education-description { max-width: 950px; font-size: 16px; }
+.education-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 40px; }
+.education-pathway { display: block; width: 100%; max-width: 440px; margin: 0; justify-self: center; }
+.education-pathway img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--rule); border-radius: 4px; }
+.education-pathway figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; text-align: center; }
 .academic-site .standing-table { width: 100%; margin: 24px 0 0; font-size: 16px; font-variant-numeric: tabular-nums; border-collapse: collapse; table-layout: fixed; display: table; }
 .standing-table th, .standing-table td { border-bottom: 1px solid #c7cfd7; padding: 11px 12px; text-align: center; line-height: 1.45; }
 .standing-table th:first-child, .standing-table td:first-child { width: 25%; text-align: left; padding-left: 0; }
@@ -170,6 +174,7 @@
   .academic-site .research-row h3 { font-size: 25px; }
   .publication-row { grid-template-columns: 1fr; gap: 4px; }
   .publication-links { align-self: start; }
+  .education-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .dated-entry { grid-template-columns: 150px minmax(0, 1fr); gap: 20px; }
   .dated-entry > div { padding-left: 20px; }
   .training-row, .contact-row { flex-wrap: wrap; }
