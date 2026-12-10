@@ -1,6 +1,6 @@
 ---
 layout: publication
-title: "Recurrent control of sensory history in thalamocortical circuit models"
+title: "Recurrent thalamocortical dynamics coordinate the preservation, use and integration of sensory history"
 permalink: /publication/history-bearing-thalamocortical-signals/
 date: 2026-11-21
 year: 2026
