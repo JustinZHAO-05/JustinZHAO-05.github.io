@@ -1,6 +1,6 @@
 ---
 layout: publication
-title: "History-bearing thalamocortical signals reconstruct and redirect later decisions in a circuit model"
+title: "Recurrent control of sensory history in thalamocortical circuit models"
 permalink: /publication/history-bearing-thalamocortical-signals/
 date: 2026-11-21
 year: 2026

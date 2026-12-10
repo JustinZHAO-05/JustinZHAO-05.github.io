@@ -110,6 +110,7 @@ class AcademicContentTests(unittest.TestCase):
     def test_arxiv_preprints_use_version_independent_links(self):
         pubs = {p["doi"]: p for p in ACADEMIC.publication_records()}
         self.assertEqual(list(pubs)[:2], ["10.48550/arXiv.2611.28799", "10.48550/arXiv.2611.27762"])
+        self.assertEqual(pubs["10.48550/arXiv.2611.28799"]["title"], "Recurrent control of sensory history in thalamocortical circuit models")
         hp_gsbs = pubs["10.48550/arXiv.2610.25898"]
         project = next(p for p in self.projects if p.get("detail") == hp_gsbs["researchurl"])
         self.assertEqual(project["links"]["paper"], hp_gsbs["paperurl"])
@@ -126,6 +127,7 @@ class AcademicContentTests(unittest.TestCase):
             self.assertFalse(pub.get("doi_pending"))
             self.assertEqual(pub["paperurl"], paperurl)
             bib = (ROOT / pub["bibtexurl"].lstrip("/")).read_text(encoding="utf-8")
+            self.assertIn("title={" + pub["title"] + "}", bib)
             self.assertIn(pub["doi"], bib)
             self.assertIn("url={" + paperurl + "}", bib)
             for full in (False, True):
