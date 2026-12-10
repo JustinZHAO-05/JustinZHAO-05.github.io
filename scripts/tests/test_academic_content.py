@@ -115,7 +115,7 @@ class AcademicContentTests(unittest.TestCase):
         project = next(p for p in self.projects if p.get("detail") == hp_gsbs["researchurl"])
         self.assertEqual(project["links"]["paper"], hp_gsbs["paperurl"])
         for arxiv_id, status in (
-            ("2611.28799", "Under review at eNeuro"),
+            ("2611.28799", "Submitted to PLOS Computational Biology"),
             ("2611.27762", "Submitted to Computational Brain & Behavior"),
             ("2610.25898", "Under review at Neuroinformatics"),
         ):

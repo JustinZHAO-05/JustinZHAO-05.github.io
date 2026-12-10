@@ -5,7 +5,7 @@ permalink: /publication/history-bearing-thalamocortical-signals/
 date: 2026-11-21
 year: 2026
 kind: preprint
-status: Under review at eNeuro
+status: Submitted to PLOS Computational Biology
 preprint_server: arXiv
 authors: "Yanzhe Zhao and Yongzhang Ji"
 author_names: [Yanzhe Zhao, Yongzhang Ji]
