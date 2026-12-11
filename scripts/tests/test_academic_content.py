@@ -40,7 +40,7 @@ class AcademicContentTests(unittest.TestCase):
             cv = self.cv(full)
             reading = cv.split(r"\section{Independent Reading}", 1)[1].split(r"\section{Skills and Languages}", 1)[0]
             self.assertEqual(reading.strip().splitlines(), [
-                r"Dayan and Abbott, \textit{Theoretical Neuroscience}; Sutton and Barto, \textit{Reinforcement Learning: An Introduction}.\par",
+                r"Dayan and Abbott, \textit{Theoretical Neuroscience}.\par",
                 r"Currently reading: Xiao-Jing Wang, \textit{Theoretical Neuroscience: Understanding Cognition}.\par",
             ])
             for value in ["justinzhao-05.github.io", "github.com/JustinZHAO-05", "0009-0003-5342-6611", "/intellectual-journey/"]:

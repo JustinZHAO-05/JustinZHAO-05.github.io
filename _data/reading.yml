@@ -7,14 +7,6 @@
   theme: "Neural coding, neural dynamics, and the mathematics of learning."
   url: https://mitpress.mit.edu/9780262541855/theoretical-neuroscience/
   cover: /images/reading/theoretical-neuroscience.jpg
-- id: sutton-barto
-  title: "Reinforcement Learning: An Introduction"
-  short_title: "Reinforcement Learning: An Introduction"
-  authors: Richard S. Sutton and Andrew G. Barto
-  cv_authors: Sutton and Barto
-  status: Studied
-  theme: "Learning, prediction, and decision making through interaction."
-  url: https://mitpress.mit.edu/9780262039246/reinforcement-learning/
 - id: wang
   title: "Theoretical Neuroscience: Understanding Cognition"
   short_title: "Theoretical Neuroscience: Understanding Cognition"
