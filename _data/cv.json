@@ -240,25 +240,19 @@
     {
       "name": "Computational Modeling",
       "keywords": [
-        "Neural dynamical systems, latent-state modeling, model comparison, statistical analysis, numerical methods."
+        "Neural dynamical systems, latent-state modeling, statistical analysis, and numerical methods."
       ]
     },
     {
       "name": "Neural Data Analysis",
       "keywords": [
-        "Processing and analysis of public EEG and fMRI datasets; EEG signal processing and neural-state analysis. Introductory cognitive neuroscience laboratory training through coursework."
+        "EEG and longitudinal calcium imaging data."
       ]
     },
     {
-      "name": "Scientific Computing",
+      "name": "Programming and Engineering",
       "keywords": [
-        "Python, NumPy, SciPy, Matplotlib, and PyTorch; CPU/GPU implementation with Numba and CUDA."
-      ]
-    },
-    {
-      "name": "Research and Engineering",
-      "keywords": [
-        "Reproducible analysis, numerical validation, scientific visualization, Git, Linux, Docker, LaTeX, C++, MATLAB/Simulink, and robotics/control."
+        "Python, PyTorch, C++, MATLAB; robotics and control."
       ]
     }
   ],
@@ -269,7 +263,7 @@
     },
     {
       "language": "English",
-      "fluency": "IELTS Overall 7.5 (13 September 2026)"
+      "fluency": "IELTS Overall 7.5"
     }
   ],
   "interests": [
@@ -342,17 +336,6 @@
     }
   ],
   "reading": [
-    {
-      "id": "bermudez",
-      "title": "Cognitive Science: An Introduction to the Science of the Mind",
-      "short_title": "Cognitive Science",
-      "authors": "José Luis Bermúdez",
-      "cv_authors": "Bermúdez",
-      "status": "Studied",
-      "theme": "An interdisciplinary foundation in the scientific study of mind.",
-      "url": "https://www.cambridge.org/highereducation/books/cognitive-science/618DFB00F0A2A11AB4A2C2F59E2C79AD",
-      "cover": "/images/reading/cognitive-science.jpg"
-    },
     {
       "id": "dayan-abbott",
       "title": "Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems",

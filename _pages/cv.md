@@ -30,7 +30,7 @@ redirect_from:
       <section id="independent-study"><h2>Additional Certified Coursework</h2>{% for course in site.data.independent_study %}<article class="cv-experience"><h3>{{ course.title }}</h3><p class="entry-date">{{ course.institution }} &middot; {{ course.date | date: '%d %b %Y' }}</p><p>{{ course.summary }}{% if course.grade %} Overall score: {{ course.grade }}.{% endif %}</p><p><a href="{{ course.certificate }}">{{ course.status }} <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></p></article>{% endfor %}</section>
       <section id="coursework"><h2>Coursework</h2>{% include course-list.html %}</section>
       <section id="reading"><h2>Independent Reading</h2>{% include reading-list.html %}</section>
-      <section id="skills"><h2>Skills &amp; Languages</h2>{% for skill in p.skills %}<p><strong>{{ skill.title }}:</strong> {{ skill.text }}</p>{% endfor %}<p><strong>Languages:</strong> Chinese (native); English: {{ p.ielts }}.</p></section>
+      <section id="skills"><h2>Skills and Languages</h2>{% include skills-and-languages.html %}</section>
     </div>
   </div>
 </div>

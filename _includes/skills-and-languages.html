@@ -1,0 +1,6 @@
+<div class="skills-list">
+  {% for skill in site.data.profile.skills %}
+  <p><strong>{{ skill.title }}:</strong> {{ skill.text }}</p>
+  {% endfor %}
+  <p><strong>Languages:</strong> Chinese (native); English ({{ site.data.profile.ielts }}).</p>
+</div>

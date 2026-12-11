@@ -35,11 +35,14 @@ class AcademicContentTests(unittest.TestCase):
         self.assertNotIn(r"Intelligent Medical Signal Processing \textbf{89}", self.cv())
         self.assertIn(r"Intelligent Medical Signal Processing \textbf{89}", self.cv(True))
 
-    def test_four_books_and_printable_contacts_in_both_cvs(self):
+    def test_independent_reading_and_printable_contacts_in_both_cvs(self):
         for full in (False, True):
             cv = self.cv(full)
-            for book in self.reading:
-                self.assertIn(ACADEMIC.tex(book["short_title"] if not full else book["title"]), cv)
+            reading = cv.split(r"\section{Independent Reading}", 1)[1].split(r"\section{Skills and Languages}", 1)[0]
+            self.assertEqual(reading.strip().splitlines(), [
+                r"Dayan and Abbott, \textit{Theoretical Neuroscience}; Sutton and Barto, \textit{Reinforcement Learning: An Introduction}.\par",
+                r"Currently reading: Xiao-Jing Wang, \textit{Theoretical Neuroscience: Understanding Cognition}.\par",
+            ])
             for value in ["justinzhao-05.github.io", "github.com/JustinZHAO-05", "0009-0003-5342-6611", "/intellectual-journey/"]:
                 self.assertIn(value, cv)
             self.assertIn("CASE Summer School" if not full else "(CASE)", cv)
@@ -69,10 +72,17 @@ class AcademicContentTests(unittest.TestCase):
             self.assertIn("arXiv preprint", cv)
             self.assertIn("10.48550/arXiv.2610.25898", cv)
             self.assertIn(r"\href{https://github.com/JustinZHAO-05/HP-GSBS}{GitHub}", cv)
-            skills = cv.split(r"\section{Skills and Languages}", 1)[1]
-            for omitted in ("pandas", "scikit-learn", "Brian2", "Triton"):
-                self.assertNotIn(omitted, skills)
             self.assertIn("Intelligent Medical Signal Processing coursework", cv)
+
+    def test_skills_and_languages_in_both_cvs(self):
+        for full in (False, True):
+            skills = self.cv(full).split(r"\section{Skills and Languages}", 1)[1]
+            self.assertEqual(skills.strip().splitlines(), [
+                r"\skillrow{Computational Modeling}{Neural dynamical systems, latent-state modeling, statistical analysis, and numerical methods.}",
+                r"\skillrow{Neural Data Analysis}{EEG and longitudinal calcium imaging data.}",
+                r"\skillrow{Programming and Engineering}{Python, PyTorch, C++, MATLAB; robotics and control.}",
+                r"\skillrow{Languages}{Chinese (native); English (IELTS Overall 7.5).}",
+            ])
 
     def test_main_cv_publications_and_neuromatch_project(self):
         first, second = self.cv().split(r"\newpage", 1)

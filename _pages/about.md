@@ -79,9 +79,16 @@ redirect_from:
 <section class="page-band" id="training"><div class="site-wrap section-space">
   <h2 class="section-title">Research Training &amp; Additional Coursework</h2>{% include home-training.html %}
 </div></section>
-<section class="site-wrap section-space" id="reading">
-  <h2 class="section-title">Reading &amp; Foundations</h2><div class="reading-layout"><div class="reading-art" aria-label="Selected foundational texts">{% for book in site.data.reading %}{% if book.cover %}<a href="{{ book.url }}"><img src="{{ book.cover | relative_url }}" alt="{{ book.short_title }} by {{ book.authors }}" loading="lazy" width="110" height="165"></a>{% endif %}{% endfor %}</div><div>{% include reading-list.html %}</div></div>
-</section>
+<div class="site-wrap section-space">
+  <section id="reading">
+    <h2 class="section-title">Independent Reading</h2>
+    <div class="reading-layout"><div class="reading-art">{% for book in site.data.reading %}{% if book.cover %}<a href="{{ book.url }}"><img src="{{ book.cover | relative_url }}" alt="{{ book.short_title }} by {{ book.authors }}" loading="lazy" width="110" height="165"></a>{% endif %}{% endfor %}</div>{% include reading-list.html %}</div>
+  </section>
+  <section class="home-skills" id="skills">
+    <h2 class="section-title">Skills and Languages</h2>
+    {% include skills-and-languages.html %}
+  </section>
+</div>
 <section class="page-band" id="contact"><div class="site-wrap section-space">
   <h2 class="section-title">Contact</h2><p>Research interests in computational and cognitive neuroscience, neurolinguistics, and the neural basis of experience.</p><div class="contact-row"><a href="mailto:{{ p.email }}">{{ p.email }}</a><div class="text-links"><a href="{{ p.github }}">GitHub</a><a href="{{ p.orcid }}">ORCID</a><a href="{{ p.cv | relative_url }}">Academic CV</a><a href="{{ p.full_cv | relative_url }}">Full CV</a></div></div>
 </div></section>

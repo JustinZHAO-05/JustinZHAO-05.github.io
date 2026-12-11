@@ -160,17 +160,15 @@ def render_cv(p, experience, projects, courses, pubs, studies, reading, full):
         values = [tex(c["title"]) + (r" \textbf{" + str(c["grade"]) + "}" if c.get("grade") is not None and (full or c.get("main_cv_grade", True)) else "") for c in courses if c["cluster"] == group]
         out += r"\coursegroup{" + tex(group) + "}{" + "; ".join(values) + ".}\n"
     out += section("Independent Reading")
-    if full:
-        for book in reading:
-            out += link(book["url"], book["title"]) + ". " + tex(book["authors"] + ". " + book["status"] + ". " + book["theme"]) + "\\par\n"
-    else:
-        for status, label in [("Studied", "Studied"), ("Currently reading", "Currently reading")]:
-            books = [tex(b["cv_authors"]) + ", " + r"\textit{" + tex(b["short_title"]) + "}" for b in reading if b["status"] == status]
-            out += r"\skillrow{" + label + "}{" + "; ".join(books) + ".}\n"
+    for status in ("Studied", "Currently reading"):
+        books = [tex(b["cv_authors"]) + ", " + r"\textit{" + tex(b["short_title"]) + "}" for b in reading if b["status"] == status]
+        if books:
+            prefix = "Currently reading: " if status == "Currently reading" else ""
+            out += prefix + "; ".join(books) + ".\\par\n"
     out += section("Skills and Languages")
     for skill in p["skills"]:
         out += r"\skillrow{" + tex(skill["title"]) + "}{" + tex(skill["text"]) + "}\n"
-    return out + r"\skillrow{Languages}{Chinese (native); English: " + tex(p["ielts"]) + ".}\n"
+    return out + r"\skillrow{Languages}{Chinese (native); English (" + tex(p["ielts"]) + ").}\n"
 
 
 def build(cv_dir):

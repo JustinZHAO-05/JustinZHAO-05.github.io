@@ -1,12 +1,3 @@
-- id: bermudez
-  title: "Cognitive Science: An Introduction to the Science of the Mind"
-  short_title: Cognitive Science
-  authors: José Luis Bermúdez
-  cv_authors: Bermúdez
-  status: Studied
-  theme: "An interdisciplinary foundation in the scientific study of mind."
-  url: https://www.cambridge.org/highereducation/books/cognitive-science/618DFB00F0A2A11AB4A2C2F59E2C79AD
-  cover: /images/reading/cognitive-science.jpg
 - id: dayan-abbott
   title: "Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems"
   short_title: Theoretical Neuroscience
