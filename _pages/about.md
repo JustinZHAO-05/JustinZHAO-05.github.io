@@ -10,9 +10,10 @@ selected_papers:
     height: 1474
     alt: "Six panels showing how positive examples and contextual opportunities change what word combinations learners infer from repeated absences."
   - url: /publication/history-bearing-thalamocortical-signals/
-    figure: /images/research/history-bearing-figure-1.webp
-    height: 1487
-    alt: "Mouse brain interventions, the history-probe task, and comparisons of their effects on current judgments and history-dependent choices."
+    figure: /images/research/thalamocortical-figure-7h.webp
+    full_figure: /images/research/thalamocortical-figure-7.webp
+    height: 488
+    alt: "Figure 7h: A shared corticothalamic circuit preserves past sensory information, recruits it for current decisions, and integrates new evidence into the state inherited by the next trial."
 redirect_from:
   - /about/
   - /about.html
@@ -36,8 +37,9 @@ redirect_from:
     {% assign paper = site.publications | where: 'url', selection.url | first %}
     {% if paper %}
       <article class="research-row research-row--paper">
-        <a class="research-visual" href="{{ selection.figure | relative_url }}" aria-label="View full-size figure for {{ paper.title | escape }}">
+        <a class="research-visual{% if selection.full_figure %} research-visual--with-label{% endif %}" href="{{ selection.full_figure | default: selection.figure | relative_url }}" aria-label="View full-size figure for {{ paper.title | escape }}">
           <img src="{{ selection.figure | relative_url }}" alt="{{ selection.alt | escape }}" loading="lazy" width="1600" height="{{ selection.height }}">
+          {% if selection.full_figure %}<span class="research-visual__label">View full figure <i class="fas fa-external-link-alt" aria-hidden="true"></i></span>{% endif %}
         </a>
         <div class="research-row__copy">
           <h3><a href="{{ paper.url | relative_url }}">{{ paper.title }}</a></h3>
