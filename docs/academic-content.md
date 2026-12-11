@@ -39,10 +39,11 @@ Original scientific figures retain their source values and labels. The HTML/CSS 
 
 ## Intellectual journey
 
-The two essay bodies are in `_includes/journey-essay-en.md` and `_includes/journey-essay-zh.md`. English precedes Chinese. The import script preserves the supplied prose, converts titles to anchored headings, and applies only the approved relative anonymization. The unmodified private attachment is not copied into the repository.
+The two essay bodies are in `_includes/journey-essay-en.md` and `_includes/journey-essay-zh.md`. English precedes Chinese on the site. The import script preserves the supplied prose, converts titles to anchored headings, and updates the table of contents. Use `--replacements` only when an approved source needs private anonymization rules. The original attachment is not copied into the repository.
 
 ```powershell
-python scripts/import_journey_essay.py "<path-to-approved-original-text>" --replacements "<private-rules.json>" --check
+python scripts/import_journey_essay.py "<path-to-approved-original-text>"
+python scripts/import_journey_essay.py "<path-to-approved-original-text>" --check
 python -m unittest discover -s scripts/tests -v
 ```
 

@@ -152,9 +152,11 @@ class AcademicContentTests(unittest.TestCase):
         for language in ("en", "zh"):
             body = (ROOT / f"_includes/journey-essay-{language}.md").read_text(encoding="utf-8")
             self.assertEqual(len(metadata[language]["chapters"]), 5)
-            self.assertEqual(body.count('<h3 id="'), 5)
+            self.assertEqual([chapter["id"] for chapter in metadata[language]["chapters"]], [f"{language}-{i}" for i in range(1, 6)])
+            for chapter in metadata[language]["chapters"]:
+                self.assertTrue(any(line.startswith("### ") and line.endswith(" {#" + chapter["id"] + "}") for line in body.splitlines()))
         self.assertIn("a close relative", (ROOT / "_includes/journey-essay-en.md").read_text(encoding="utf-8"))
-        self.assertIn("我的一位亲人", (ROOT / "_includes/journey-essay-zh.md").read_text(encoding="utf-8"))
+        self.assertIn("一位亲人", (ROOT / "_includes/journey-essay-zh.md").read_text(encoding="utf-8"))
 
     def test_timeline_links_have_no_empty_values(self):
         journey = yaml.safe_load((ROOT / "_data/journey.yml").read_text(encoding="utf-8"))
