@@ -66,9 +66,9 @@ redirect_from:
   <h2 class="section-title">Education</h2>
   <div class="education-grid">
     <div><h3 class="education-institution">{{ p.education.institution }}</h3><p>{{ p.education.degree }} &middot; {{ p.education.school }}<br>{{ p.education.dates }}</p><p class="education-description">{{ p.education.description }}</p>{% include academic-standing.html %}</div>
-    {% assign pathway = '/images/academic-training-pathway.webp' | relative_url %}
+    {% assign pathway = '/images/academic-training-pathway.webp' | relative_url | append: '?v=599b1d0a' %}
     <figure class="education-pathway">
-      <a href="{{ pathway }}" aria-label="Open full-size academic training pathway figure"><img src="{{ pathway }}" alt="Training from competitive entry into the honors track through Automation and the final undergraduate year, with separate rankings for the honors subgroup and the broader Automation cohort." loading="lazy" width="1440" height="2037"></a>
+      <a href="{{ pathway }}" aria-label="Open full-size academic training pathway figure"><img src="{{ pathway }}" alt="Training from competitive honors-track entry through the final year in Automation, with rankings for the eight-student honors subgroup and the 207-student Automation cohort that includes it." loading="lazy" width="1440" height="2037"></a>
       <figcaption>Academic Training Pathway and Ranking Context</figcaption>
     </figure>
   </div>
